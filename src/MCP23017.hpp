@@ -138,4 +138,68 @@ class MCP23017 : public Device, public IOInterface<i2cip_mcp23017_t, i2cip_mcp23
     // static const char* getID() { return MCP23017::_id; }
 };
 
+// Frequency = (11 * LPM)
+#define I2CIP_WATERFLOW_PULSES_PER_LPM (float(1)/11)
+#define I2CIP_WATERFLOW_MASK_RESET 0b1000000000000000 // Pin 15 (GPB7)
+#define I2CIP_WATERFLOW_MASK_PULSES 0xFF // Port A pins for pulse counting
+
+class WaterFlow : public InputInterface<float, void*> {
+  I2CIP_INPUT_USE_TOSTRING(float, "{\"flow\":%.2f}");
+  I2CIP_INPUT_ADD_PRINTCACHE(float, "%.2f L/min");
+
+  private:
+    MCP23017* mcp;
+
+    void resetPulses(void) {
+      // Reset pulse count logic here
+    }
+
+  public:
+    WaterFlow(MCP23017* mcp) : mcp(mcp) { }
+
+    float pulsesToFlow(uint16_t pulses, float timeMinutes) {
+      // Convert pulses to flow rate in L/min
+      return pulses * I2CIP_WATERFLOW_PULSES_PER_LPM / timeMinutes;
+    }
+
+    i2cip_errorlevel_t pulseReset() {
+      if (mcp == nullptr) return I2CIP::I2CIP_ERR_SOFT;
+
+      i2cip_errorlevel_t errlev = mcp->set(I2CIP_WATERFLOW_MASK_RESET, I2CIP_WATERFLOW_MASK_RESET);
+      I2CIP_ERR_BREAK(errlev);
+
+      delayMicroseconds(1);
+
+      errlev = mcp->set(0, I2CIP_WATERFLOW_MASK_RESET);
+      return errlev;
+    }
+
+    i2cip_errorlevel_t get(float& dest, void* const& args = nullptr) override {
+      if (mcp == nullptr) return I2CIP::I2CIP_ERR_SOFT;
+
+      // Read pulse count from MCP23017 (example, actual implementation may vary)
+      InputInterface<i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t>* mcpInput = (InputInterface<i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t>*)mcp;
+
+      unsigned long lastRX = mcpInput->getLastRX();
+      float minutes = (millis() - lastRX) / 1000.0 / 60.0;
+
+      i2cip_mcp23017_bitmask_t mask = I2CIP_WATERFLOW_MASK_PULSES;
+      i2cip_errorlevel_t errlev = mcpInput->get((const void*)&mask); // Read port A pins
+      I2CIP_ERR_BREAK(errlev);
+
+      uint8_t pulses = mcpInput->getCache() & I2CIP_WATERFLOW_MASK_PULSES;
+
+      errlev = pulseReset();
+      I2CIP_ERR_BREAK(errlev);
+
+      dest = pulsesToFlow(pulses, minutes);
+      return errlev;
+    }
+
+    void* const& getDefaultA(void) const override {
+      static void* defaultArgs = nullptr;
+      return defaultArgs;
+    }
+};
+
 #endif
