@@ -5,6 +5,8 @@
 
 #include <I2CIP.h>
 
+#include <DebugJson.h>
+
 // #define MCP23018_BANK 1 // Uncomment if IOCON.BANK = 1
 #define MCP23018_USE_OLAT 1 // Uncomment to use OLAT instead of GPIO for output
 
@@ -171,7 +173,7 @@ class WaterFlow : public InputInterface<float, void*> {
       i2cip_errorlevel_t errlev = mcp->set(I2CIP_WATERFLOW_MASK_RESET, I2CIP_WATERFLOW_MASK_RESET);
       I2CIP_ERR_BREAK(errlev);
 
-      delayMicroseconds(1);
+      delayMicroseconds(10);
 
       errlev = mcp->set(0, I2CIP_WATERFLOW_MASK_RESET);
       return errlev;
@@ -179,6 +181,8 @@ class WaterFlow : public InputInterface<float, void*> {
 
     i2cip_errorlevel_t get(float& dest, void* const& args = nullptr) override {
       if (mcp == nullptr) return I2CIP::I2CIP_ERR_SOFT;
+
+      unsigned long now = millis();
 
       // Read pulse count from MCP23017 (example, actual implementation may vary)
       InputInterface<i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t>* mcpInput = (InputInterface<i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t>*)mcp;
@@ -188,6 +192,7 @@ class WaterFlow : public InputInterface<float, void*> {
 
       i2cip_mcp23017_bitmask_t mask = I2CIP_WATERFLOW_MASK_PULSES;
       i2cip_errorlevel_t errlev = mcpInput->get((const void*)&mask); // Read port A pins
+      DebugJsonOut.println(I2CIP::deviceOperationMessage(this->mcp->getFQA(), this->mcp->getID(), errlev, millis() - now, String(mcpInput->getCache(), BIN).c_str()));
       I2CIP_ERR_BREAK(errlev);
 
       uint8_t pulses = mcpInput->getCache() & I2CIP_WATERFLOW_MASK_PULSES;
