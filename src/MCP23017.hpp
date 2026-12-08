@@ -61,7 +61,7 @@ using namespace I2CIP;
 typedef uint16_t i2cip_mcp23017_t;
 typedef uint16_t i2cip_mcp23017_bitmask_t;
 
-typedef enum { PIN_A0 = 0, PIN_A1, PIN_A2, PIN_A3, PIN_A4, PIN_A5, PIN_A6, PIN_A7, PIN_B0, PIN_B1, PIN_B2, PIN_B3, BPIN_4, PIN_B5, PIN_B6, PIN_B7 } i2cip_mcp23017_pinsel_t;
+typedef enum { PIN_A0 = 0, PIN_A1 = 1, PIN_A2 = 2, PIN_A3 = 3, PIN_A4 = 4, PIN_A5 = 5, PIN_A6 = 6, PIN_A7 = 7, PIN_B0 = 8, PIN_B1 = 9, PIN_B2 = 10, PIN_B3 = 11, PIN_B4 = 12, PIN_B5 = 13, PIN_B6 = 14, PIN_B7 = 15 } i2cip_mcp23017_pinsel_t;
 
 // Default/NOP behaviour: output all off (0, 0)
 
@@ -90,10 +90,13 @@ class MCP23017 : public Device, public IOInterface<i2cip_mcp23017_t, i2cip_mcp23
   I2CIP_DEVICE_CLASS_BUNDLE(MCP23017);
 
   I2CIP_OUTPUT_USE_FAILSAFE(i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t);
+
   I2CIP_OUTPUT_USE_TOSTRING(i2cip_mcp23017_t, "0x%04X");
 
-  I2CIP_INPUT_USE_RESET(i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t)
+  I2CIP_INPUT_USE_RESET(i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t);
+
   I2CIP_INPUT_USE_TOSTRING(i2cip_mcp23017_t, "%u"); // JSON-friendly
+
   I2CIP_INPUT_ADD_PRINTCACHE(i2cip_mcp23017_t, "0x%04X"); // HEX
 
 
