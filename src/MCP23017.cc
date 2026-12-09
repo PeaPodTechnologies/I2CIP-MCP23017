@@ -39,20 +39,20 @@ void MCP23017::deleteArgs(I2CIP::i2cip_args_io_t& args) {
 MCP23017::MCP23017(i2cip_fqa_t fqa, const i2cip_id_t& id) : Device(fqa, id), IOInterface<i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t, i2cip_mcp23017_t, i2cip_mcp23017_bitmask_t>((Device*)this) { }
 
 MCP23017::~MCP23017() {
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("MCP23017 Destructed "));
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_I2CBUS(this->fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(F(":"));
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MODULE(this->fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(F(":"));
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MUXBUS(this->fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(F(":"));
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_DEVADR(this->fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(F(" @0x"));
-    I2CIP_DEBUG_SERIAL.println((uintptr_t)this, HEX);
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("MCP23017 Destructed "));
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_I2CBUS(this->fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(":"));
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MODULE(this->fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(":"));
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MUXBUS(this->fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(":"));
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_DEVADR(this->fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(" @0x"));
+  //   I2CIP_DEBUG_SERIAL.println((uintptr_t)this, HEX);
+  //   DEBUG_DELAY();
+  // #endif
 
   // Cleanup
   // for(uint8_t i = 0; i < 16; i++) {
@@ -63,26 +63,26 @@ MCP23017::~MCP23017() {
 }
 
 i2cip_errorlevel_t MCP23017::get(i2cip_mcp23017_t& dest, const i2cip_mcp23017_bitmask_t& args) {
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("MCP23017 GET: MASK 0b"));
-    I2CIP_DEBUG_SERIAL.print((uint8_t)(args >> 8), BIN);
-    I2CIP_DEBUG_SERIAL.print(' ');
-    I2CIP_DEBUG_SERIAL.print((uint8_t)args, BIN);
-    I2CIP_DEBUG_SERIAL.print(F(" -> ["));
-    uint8_t bits = sizeof(i2cip_mcp23017_bitmask_t) * 8;
-    uint8_t cmask = 1; bool comma = false;
-    for(uint8_t bit = 0; bit < bits; bit++) {
-      if(args & cmask) {
-        if(comma) { I2CIP_DEBUG_SERIAL.print(F(", ")); } else { comma = true; }
-        I2CIP_DEBUG_SERIAL.print(bit > 7 ? F("B") : F("A"));
-        I2CIP_DEBUG_SERIAL.print(bit % 8);
-      }
-      cmask << 1;
-    }
-    I2CIP_DEBUG_SERIAL.println(']');
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("MCP23017 GET: MASK 0b"));
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)(args >> 8), BIN);
+  //   I2CIP_DEBUG_SERIAL.print(' ');
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)args, BIN);
+  //   I2CIP_DEBUG_SERIAL.print(F(" -> ["));
+  //   uint8_t bits = sizeof(i2cip_mcp23017_bitmask_t) * 8;
+  //   uint8_t cmask = 1; bool comma = false;
+  //   for(uint8_t bit = 0; bit < bits; bit++) {
+  //     if(args & cmask) {
+  //       if(comma) { I2CIP_DEBUG_SERIAL.print(F(", ")); } else { comma = true; }
+  //       I2CIP_DEBUG_SERIAL.print(bit > 7 ? F("B") : F("A"));
+  //       I2CIP_DEBUG_SERIAL.print(bit % 8);
+  //     }
+  //     cmask << 1;
+  //   }
+  //   I2CIP_DEBUG_SERIAL.println(']');
+  //   DEBUG_DELAY();
+  // #endif
 
   // IODIR: 1 = input, 0 = output
 
@@ -138,15 +138,15 @@ i2cip_errorlevel_t MCP23017::getIODIR(i2cip_mcp23017_t& dest) {
 
   dest = (((uint16_t)reg2) << 8) + (uint16_t)reg;
 
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("MCP23017 IODIR 0b"));
-    I2CIP_DEBUG_SERIAL.print((uint8_t)(dest >> 8), BIN);
-    I2CIP_DEBUG_SERIAL.print(' ');
-    I2CIP_DEBUG_SERIAL.print((uint8_t)dest, BIN);
-    I2CIP_DEBUG_SERIAL.println();
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("MCP23017 IODIR 0b"));
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)(dest >> 8), BIN);
+  //   I2CIP_DEBUG_SERIAL.print(' ');
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)dest, BIN);
+  //   I2CIP_DEBUG_SERIAL.println();
+  //   DEBUG_DELAY();
+  // #endif
 
   return errlev;
 }
@@ -162,29 +162,29 @@ i2cip_errorlevel_t MCP23017::setIODIR(const i2cip_mcp23017_t& value) {
 
 i2cip_errorlevel_t MCP23017::set(const i2cip_mcp23017_t& value, const i2cip_mcp23017_bitmask_t& args) {
   // IODIR: 1 = input, 0 = output
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("MCP23017 SET: MASK 0b"));
-    I2CIP_DEBUG_SERIAL.print((uint8_t)(args >> 8), BIN);
-    I2CIP_DEBUG_SERIAL.print(' ');
-    I2CIP_DEBUG_SERIAL.print((uint8_t)args, BIN);
-    I2CIP_DEBUG_SERIAL.print(F(" -> {"));
-    uint8_t bits = sizeof(i2cip_mcp23017_bitmask_t) * 8;
-    i2cip_mcp23017_t tval = value; uint8_t cmask = 1; bool comma = false;
-    for(uint8_t bit = 0; bit < bits; bit++) {
-      if(args & cmask) {
-        if(comma) { I2CIP_DEBUG_SERIAL.print(F(", ")); } else { comma = true; }
-        I2CIP_DEBUG_SERIAL.print(bit > 7 ? F("B") : F("A"));
-        I2CIP_DEBUG_SERIAL.print(bit % 8);
-        I2CIP_DEBUG_SERIAL.print(F(": "));
-        I2CIP_DEBUG_SERIAL.print(tval & 1 ? F("HIGH") : F("LOW"));
-      }
-      tval >>= 1;
-      cmask <<= 1;
-    }
-    I2CIP_DEBUG_SERIAL.println('}');
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("MCP23017 SET: MASK 0b"));
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)(args >> 8), BIN);
+  //   I2CIP_DEBUG_SERIAL.print(' ');
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)args, BIN);
+  //   I2CIP_DEBUG_SERIAL.print(F(" -> {"));
+  //   uint8_t bits = sizeof(i2cip_mcp23017_bitmask_t) * 8;
+  //   i2cip_mcp23017_t tval = value; uint8_t cmask = 1; bool comma = false;
+  //   for(uint8_t bit = 0; bit < bits; bit++) {
+  //     if(args & cmask) {
+  //       if(comma) { I2CIP_DEBUG_SERIAL.print(F(", ")); } else { comma = true; }
+  //       I2CIP_DEBUG_SERIAL.print(bit > 7 ? F("B") : F("A"));
+  //       I2CIP_DEBUG_SERIAL.print(bit % 8);
+  //       I2CIP_DEBUG_SERIAL.print(F(": "));
+  //       I2CIP_DEBUG_SERIAL.print(tval & 1 ? F("HIGH") : F("LOW"));
+  //     }
+  //     tval >>= 1;
+  //     cmask <<= 1;
+  //   }
+  //   I2CIP_DEBUG_SERIAL.println('}');
+  //   DEBUG_DELAY();
+  // #endif
 
   // SPECIAL CASE: Default args == 0; Just ping
   // if(args == 0) {
@@ -246,18 +246,18 @@ i2cip_errorlevel_t MCP23017::set(const i2cip_mcp23017_t& value, const i2cip_mcp2
   i2cip_mcp23017_t gpio = ((uint16_t)gpiob << 8) | gpioa;
   i2cip_mcp23017_t send = (gpio & ~args) | (value & args);
 
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("MCP23017 SET: OLD 0b"));
-    I2CIP_DEBUG_SERIAL.print((uint8_t)(gpio >> 8), BIN);
-    I2CIP_DEBUG_SERIAL.print(' ');
-    I2CIP_DEBUG_SERIAL.print((uint8_t)gpio, BIN);
-    I2CIP_DEBUG_SERIAL.print("; NEW 0b");
-    I2CIP_DEBUG_SERIAL.print((uint8_t)(send >> 8), BIN);
-    I2CIP_DEBUG_SERIAL.print(' ');
-    I2CIP_DEBUG_SERIAL.println((uint8_t)send, BIN);
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("MCP23017 SET: OLD 0b"));
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)(gpio >> 8), BIN);
+  //   I2CIP_DEBUG_SERIAL.print(' ');
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)gpio, BIN);
+  //   I2CIP_DEBUG_SERIAL.print("; NEW 0b");
+  //   I2CIP_DEBUG_SERIAL.print((uint8_t)(send >> 8), BIN);
+  //   I2CIP_DEBUG_SERIAL.print(' ');
+  //   I2CIP_DEBUG_SERIAL.println((uint8_t)send, BIN);
+  //   DEBUG_DELAY();
+  // #endif
 
   // Write GPIO
   errlev = writeRegister(reg, (uint8_t)(send & 0xFF), false);
