@@ -192,7 +192,7 @@ class WaterFlow : public InputInterface<float, void*> {
 
       i2cip_mcp23017_bitmask_t mask = I2CIP_WATERFLOW_MASK_PULSES;
       i2cip_errorlevel_t errlev = mcpInput->get((const void*)&mask); // Read port A pins
-      DebugJsonOut.println(I2CIP::deviceOperationMessage(this->mcp->getFQA(), this->mcp->getID(), errlev, millis() - now, String(mcpInput->getCache(), BIN).c_str()));
+      I2CIP::printDeviceOperationMessage(this->mcp->getFQA(), this->mcp->getID(), errlev, millis() - now, String(mcpInput->getCache(), BIN).c_str());
       I2CIP_ERR_BREAK(errlev);
 
       uint8_t pulses = mcpInput->getCache() & I2CIP_WATERFLOW_MASK_PULSES;
